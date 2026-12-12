@@ -54,6 +54,8 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01
 .text-link .icon { width: 17px; height: 17px; stroke-width: 2; transition: transform .25s ease; }
 .text-link:hover { color: var(--accent); }
 .text-link:hover .icon { transform: translateX(4px); }
+.inline-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.inline-link:hover { color: var(--accent-hover); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; }
 
 /* Floating navigation */
@@ -78,6 +80,12 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01
 .hero h1 { max-width: 900px; margin: 1.2rem auto 0; }
 .hero .lede { max-width: 640px; margin: 1.5rem auto 0; font-size: 1.06rem; }
 .hero .actions { margin-top: 2.25rem; }
+
+/* Portrait above the greeting on the home page */
+.hero-portrait { position: relative; width: clamp(150px, 17vw, 200px); margin: 1.5rem auto 0; }
+.hero-portrait img { width: 100%; padding: 6px; border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 70px rgba(176, 164, 255, .4); }
+.hero-portrait span { position: absolute; right: -2px; bottom: 4px; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--border-strong); border-radius: 50%; background: #1a1045; font-size: 1.55rem; line-height: 1; transform-origin: 60% 80%; animation: wave 1.6s ease .6s 2; }
+@keyframes wave { 25%, 75% { transform: rotate(16deg); } 50% { transform: rotate(-12deg); } }
 
 /* Cards */
 .card { border: 1px solid var(--border); border-radius: var(--radius); background: linear-gradient(160deg, var(--surface-strong), var(--surface) 55%), var(--bg); transition: border-color .3s ease, transform .3s ease; }
