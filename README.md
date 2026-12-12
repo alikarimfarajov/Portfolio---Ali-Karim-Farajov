@@ -1,36 +1,48 @@
 # Ali Karim Farajov: Personal Portfolio
 
-A responsive personal portfolio built with semantic HTML, CSS and vanilla JavaScript. It has no build step and can be published directly with GitHub Pages.
+My personal website. I'm a first-year Computer Science student at ADA University, focused on embedded systems and data science.
 
-## Project structure
+**Live site: <https://alikarimfarajov.github.io/Portfolio---Ali-Karim-Farajov/>**
 
-```text
-.
-├── index.html              # Home page
-├── about.html              # Background, path, skills, how I work, experience
-├── projects.html           # Personal projects and Projects 1–3
-├── resume.html             # Printable resume (resume.html?print opens the print dialog)
-├── play.html               # Mini-world game
-├── css/style.css           # Theme, layout, responsive and print styles
-├── css/game.css            # Game HUD, pop-ups and code terminal
-├── js/main.js              # Mobile menu, footer year, printing, scroll reveal
-├── js/game/                # The game, one file per part
-└── assets/images/          # Compressed photos, project artwork and favicon
-```
+## What's on the site
 
-The header and footer are repeated in each HTML file, so change them in all five.
+- **Home:** a short introduction and my two favourite projects
+- **About:** my background, skills, how I work, experience and gaming
+- **Projects:**
+  - Pipeline Progress & Control Deck: a desk gadget that shows how far a script has got
+  - Smart Pull-up Bar: counts reps and stores records, built with an ESP32
+  - Logic Gates, Hour of Code and Robotics, each with a video
+- **Resume:** a one-page resume you can print or save as a PDF
+- **Play:** a small browser game about my hobbies
 
 ## The game
 
-Plain JavaScript on a canvas, with no libraries or image files. Scripts load in this order:
+Walk around a plaza and enter five places. Each one has a mini-game and a badge to earn:
 
-- `core.js`: shared helpers (drawing, particles, sound)
-- `scout.js`: the rules behind the simulated "Portfolio Scout AI"
-- `hub.js`: the plaza
-- `stadium.js`, `kitchen.js`, `devlab.js`, `airport.js`, `arcade.js`: the mini-games. Difficulty settings are constants at the top of each file.
-- `engine.js`: loop, input, HUD and pop-ups
+| Place | Mini-game | Goal |
+| --- | --- | --- |
+| Stadium | AI Penalty Shootout | Score 3 of 5 against a keeper that remembers your shots |
+| Kitchen | Grill Master | Plate all six steaks without burning or rushing any |
+| Dev Lab | Bug Fix Sprint | Fix three code bugs, with 12 seconds for each |
+| Airport | Skyline and Landmark Rush | Jump the luggage carts and reach the gate |
+| Retro Arcade | Neon Reflex | Clear every block |
 
-## View locally
+**Controls:** move with WASD, the arrow keys or by tapping. Press Space or tap to act. The game works on phones too.
+
+The "Portfolio Scout AI" that sums up your run is simulated: it follows simple rules in the browser and doesn't call an AI service.
+
+## Built with
+
+- HTML, CSS and plain JavaScript, with no frameworks, libraries or build step
+- HTML5 canvas for the game graphics and the Web Audio API for its sounds
+- [Sora](https://fonts.google.com/specimen/Sora) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) from Google Fonts
+- GitHub Pages for hosting
+
+The site is responsive and respects reduced-motion settings. Apart from the game, its content is readable without JavaScript.
+
+## Run it locally
+
+Open `index.html` in a browser, or start a local server in this folder:
 
 ```sh
 python3 -m http.server 8000
@@ -38,15 +50,31 @@ python3 -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
-## Publish with GitHub Pages
+## Project structure
 
-1. Push the files to the root of a GitHub repository.
-2. Open **Settings → Pages**.
-3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+```text
+.
+├── index.html          # Home
+├── about.html          # About
+├── projects.html       # Projects
+├── resume.html         # Resume
+├── play.html           # Game page
+├── css/
+│   ├── style.css       # Theme, layout, responsive and print styles
+│   └── game.css        # Game styles
+├── js/
+│   ├── main.js         # Mobile menu, footer year, printing, scroll animations
+│   └── game/
+│       ├── core.js     # Shared helpers: drawing, particles, sound
+│       ├── scout.js    # Rules for the simulated scout
+│       ├── hub.js      # The plaza
+│       ├── stadium.js, kitchen.js, devlab.js, airport.js, arcade.js
+│       └── engine.js   # Main loop, input, score bar and pop-ups
+└── assets/images/      # Photos, project artwork and favicon
+```
 
-All internal links and asset paths are relative, so they also work from a repository subpath.
+The header and footer are repeated in all five HTML files, so a change to either needs to be made in each one.
 
-## Notes
+## Contact
 
-- The font is [Sora](https://fonts.google.com/specimen/Sora), loaded from Google Fonts, with system fonts as a fallback.
-- Scroll animations are skipped when reduced motion is on, and content stays visible if JavaScript doesn't run.
+[karimfarajov@gmail.com](mailto:karimfarajov@gmail.com) · [github.com/restdev](https://github.com/restdev)
